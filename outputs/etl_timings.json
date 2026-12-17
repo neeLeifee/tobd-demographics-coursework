@@ -1,0 +1,68 @@
+{
+  "mode": "full",
+  "total_etl_seconds": 101.4,
+  "extract_seconds": {
+    "WB_XML_Countries": 1.908,
+    "UN_RSS_XML": 0.876,
+    "WB_WDI_Relational": 63.053,
+    "WHO_GHO_JSON": 8.857,
+    "OpenAlex_GDELT_Text": 22.821
+  },
+  "source_counts": {
+    "countries_xml": 217,
+    "un_rss_items": 30,
+    "wdi_observations": 91350,
+    "who_gho_records": 44678,
+    "text_documents": 790,
+    "text_matched_countries": 85
+  },
+  "transform_seconds": 0.3998,
+  "rows_total": 5425,
+  "countries_total": 217,
+  "years_range": [
+    2000,
+    2024
+  ],
+  "missing_before_clean": {
+    "gdp_per_capita_ppp": 0.0938,
+    "who_hale": 0.1816,
+    "who_infant_mortality": 0.0968,
+    "who_doctors_10k": 0.4422,
+    "who_ncd_mortality": 0.1816,
+    "health_exp_pc": 0.1593,
+    "unemployment": 0.1399,
+    "secondary_enroll": 0.3285
+  },
+  "missing_after_clean": {
+    "gdp_per_capita_ppp": 0.089,
+    "who_hale": 0.1475,
+    "who_infant_mortality": 0.0968,
+    "who_doctors_10k": 0.1781,
+    "who_ncd_mortality": 0.1475,
+    "health_exp_pc": 0.1226,
+    "unemployment": 0.1382,
+    "secondary_enroll": 0.1606
+  },
+  "storage_benchmark": {
+    "Parquet": {
+      "write_s": 0.2503,
+      "read_s": 0.0039,
+      "size_kb": 899.9
+    },
+    "CSV": {
+      "write_s": 0.1014,
+      "read_s": 0.025,
+      "size_kb": 2305.1
+    },
+    "JSON": {
+      "write_s": 0.0491,
+      "read_s": 0.0771,
+      "size_kb": 6200.4
+    },
+    "SQLite": {
+      "write_s": 2.0342,
+      "read_s": 0.0461,
+      "size_kb": 15072.0
+    }
+  }
+}

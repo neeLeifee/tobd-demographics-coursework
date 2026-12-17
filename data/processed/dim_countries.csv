@@ -1,0 +1,218 @@
+country_code,iso2_code,country_name,region_code,region,admin_region,income_code,income_level,lending_type,capital_city,longitude,latitude,abs_latitude,hemisphere
+ABW,AW,Aruba,LCN,Latin America & Caribbean,,HIC,High income,Not classified,Oranjestad,-70.0167,12.5167,12.5167,Northern
+AFG,AF,Afghanistan,MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",LIC,Low income,IDA,Kabul,69.1761,34.5228,34.5228,Northern
+AGO,AO,Angola,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IBRD,Luanda,13.242,-8.81155,8.81155,Southern
+ALB,AL,Albania,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Tirane,19.8172,41.3317,41.3317,Northern
+AND,AD,Andorra,ECS,Europe & Central Asia,,HIC,High income,Not classified,Andorra la Vella,1.5218,42.5075,42.5075,Northern
+ARE,AE,United Arab Emirates,MEA,"Middle East, North Africa, Afghanistan & Pakistan",,HIC,High income,Not classified,Abu Dhabi,54.3705,24.4764,24.4764,Northern
+ARG,AR,Argentina,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,IBRD,Buenos Aires,-58.4173,-34.6118,34.6118,Southern
+ARM,AM,Armenia,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Yerevan,44.509,40.1596,40.1596,Northern
+ASM,AS,American Samoa,EAS,East Asia & Pacific,,HIC,High income,Not classified,Pago Pago,-170.691,-14.2846,14.2846,Southern
+ATG,AG,Antigua and Barbuda,LCN,Latin America & Caribbean,,HIC,High income,IBRD,Saint John's,-61.8456,17.1175,17.1175,Northern
+AUS,AU,Australia,EAS,East Asia & Pacific,,HIC,High income,Not classified,Canberra,149.129,-35.282,35.282,Southern
+AUT,AT,Austria,ECS,Europe & Central Asia,,HIC,High income,Not classified,Vienna,16.3798,48.2201,48.2201,Northern
+AZE,AZ,Azerbaijan,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Baku,49.8932,40.3834,40.3834,Northern
+BDI,BI,Burundi,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Bujumbura,29.3639,-3.3784,3.3784,Southern
+BEL,BE,Belgium,ECS,Europe & Central Asia,,HIC,High income,Not classified,Brussels,4.36761,50.8371,50.8371,Northern
+BEN,BJ,Benin,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IDA,Porto-Novo,2.6323,6.4779,6.4779,Northern
+BFA,BF,Burkina Faso,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Ouagadougou,-1.53395,12.3605,12.3605,Northern
+BGD,BD,Bangladesh,SAS,South Asia,South Asia,LMC,Lower middle income,IDA,Dhaka,90.4113,23.7055,23.7055,Northern
+BGR,BG,Bulgaria,ECS,Europe & Central Asia,,HIC,High income,IBRD,Sofia,23.3238,42.7105,42.7105,Northern
+BHR,BH,Bahrain,MEA,"Middle East, North Africa, Afghanistan & Pakistan",,HIC,High income,Not classified,Manama,50.5354,26.1921,26.1921,Northern
+BHS,BS,"Bahamas, The",LCN,Latin America & Caribbean,,HIC,High income,Not classified,Nassau,-77.339,25.0661,25.0661,Northern
+BIH,BA,Bosnia and Herzegovina,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Sarajevo,18.4214,43.8607,43.8607,Northern
+BLR,BY,Belarus,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Minsk,27.5766,53.9678,53.9678,Northern
+BLZ,BZ,Belize,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,Blend,Belmopan,-88.7713,17.2534,17.2534,Northern
+BMU,BM,Bermuda,NAC,North America,,HIC,High income,Not classified,Hamilton,-64.706,32.3293,32.3293,Northern
+BOL,BO,Bolivia,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),LMC,Lower middle income,IBRD,La Paz,-66.1936,-13.9908,13.9908,Southern
+BRA,BR,Brazil,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,IBRD,Brasilia,-47.9292,-15.7801,15.7801,Southern
+BRB,BB,Barbados,LCN,Latin America & Caribbean,,HIC,High income,IBRD,Bridgetown,-59.6105,13.0935,13.0935,Northern
+BRN,BN,Brunei Darussalam,EAS,East Asia & Pacific,,HIC,High income,Not classified,Bandar Seri Begawan,114.946,4.94199,4.94199,Northern
+BTN,BT,Bhutan,SAS,South Asia,South Asia,LMC,Lower middle income,IDA,Thimphu,89.6177,27.5768,27.5768,Northern
+BWA,BW,Botswana,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),UMC,Upper middle income,IBRD,Gaborone,25.9201,-24.6544,24.6544,Southern
+CAF,CF,Central African Republic,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Bangui,21.6407,5.63056,5.63056,Northern
+CAN,CA,Canada,NAC,North America,,HIC,High income,Not classified,Ottawa,-75.6919,45.4215,45.4215,Northern
+CHE,CH,Switzerland,ECS,Europe & Central Asia,,HIC,High income,Not classified,Bern,7.44821,46.948,46.948,Northern
+CHI,JG,Channel Islands,ECS,Europe & Central Asia,,HIC,High income,Not classified,,,,,Unknown
+CHL,CL,Chile,LCN,Latin America & Caribbean,,HIC,High income,IBRD,Santiago,-70.6475,-33.475,33.475,Southern
+CHN,CN,China,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,IBRD,Beijing,116.286,40.0495,40.0495,Northern
+CIV,CI,Cote d'Ivoire,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,Blend,Yamoussoukro,-4.0305,5.332,5.332,Northern
+CMR,CM,Cameroon,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,Blend,Yaounde,11.5174,3.8721,3.8721,Northern
+COD,CD,"Congo, Dem. Rep.",SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Kinshasa,15.3222,-4.325,4.325,Southern
+COG,CG,"Congo, Rep.",SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,Blend,Brazzaville,15.2662,-4.2767,4.2767,Southern
+COL,CO,Colombia,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,IBRD,Bogota,-74.082,4.60987,4.60987,Northern
+COM,KM,Comoros,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IDA,Moroni,43.2418,-11.6986,11.6986,Southern
+CPV,CV,Cabo Verde,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),UMC,Upper middle income,Blend,Praia,-23.5087,14.9218,14.9218,Northern
+CRI,CR,Costa Rica,LCN,Latin America & Caribbean,,HIC,High income,IBRD,San Jose,-84.0089,9.63701,9.63701,Northern
+CUB,CU,Cuba,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,Not classified,Havana,-82.3667,23.1333,23.1333,Northern
+CUW,CW,Curacao,LCN,Latin America & Caribbean,,HIC,High income,Not classified,Willemstad,,,,Unknown
+CYM,KY,Cayman Islands,LCN,Latin America & Caribbean,,HIC,High income,Not classified,George Town,-81.3857,19.3022,19.3022,Northern
+CYP,CY,Cyprus,ECS,Europe & Central Asia,,HIC,High income,Not classified,Nicosia,33.3736,35.1676,35.1676,Northern
+CZE,CZ,Czechia,ECS,Europe & Central Asia,,HIC,High income,Not classified,Prague,14.4205,50.0878,50.0878,Northern
+DEU,DE,Germany,ECS,Europe & Central Asia,,HIC,High income,Not classified,Berlin,13.4115,52.5235,52.5235,Northern
+DJI,DJ,Djibouti,MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",LMC,Lower middle income,IDA,Djibouti,43.1425,11.5806,11.5806,Northern
+DMA,DM,Dominica,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,Blend,Roseau,-61.39,15.2976,15.2976,Northern
+DNK,DK,Denmark,ECS,Europe & Central Asia,,HIC,High income,Not classified,Copenhagen,12.5681,55.6763,55.6763,Northern
+DOM,DO,Dominican Republic,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,IBRD,Santo Domingo,-69.8908,18.479,18.479,Northern
+DZA,DZ,Algeria,MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",UMC,Upper middle income,IBRD,Algiers,3.05097,36.7397,36.7397,Northern
+ECU,EC,Ecuador,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,IBRD,Quito,-78.5243,-0.229498,0.229498,Southern
+EGY,EG,"Egypt, Arab Rep.",MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",LMC,Lower middle income,IBRD,Cairo,31.2461,30.0982,30.0982,Northern
+ERI,ER,Eritrea,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Asmara,38.9183,15.3315,15.3315,Northern
+ESP,ES,Spain,ECS,Europe & Central Asia,,HIC,High income,Not classified,Madrid,-3.70327,40.4167,40.4167,Northern
+EST,EE,Estonia,ECS,Europe & Central Asia,,HIC,High income,Not classified,Tallinn,24.7586,59.4392,59.4392,Northern
+ETH,ET,Ethiopia,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Addis Ababa,38.7468,9.02274,9.02274,Northern
+FIN,FI,Finland,ECS,Europe & Central Asia,,HIC,High income,Not classified,Helsinki,24.9525,60.1608,60.1608,Northern
+FJI,FJ,Fiji,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,Blend,Suva,178.399,-18.1149,18.1149,Southern
+FRA,FR,France,ECS,Europe & Central Asia,,HIC,High income,Not classified,Paris,2.35097,48.8566,48.8566,Northern
+FRO,FO,Faroe Islands,ECS,Europe & Central Asia,,HIC,High income,Not classified,Torshavn,-6.91181,61.8926,61.8926,Northern
+FSM,FM,"Micronesia, Fed. Sts.",EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,IDA,Palikir,158.185,6.91771,6.91771,Northern
+GAB,GA,Gabon,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),UMC,Upper middle income,IBRD,Libreville,9.45162,0.38832,0.38832,Northern
+GBR,GB,United Kingdom,ECS,Europe & Central Asia,,HIC,High income,Not classified,London,-0.126236,51.5002,51.5002,Northern
+GEO,GE,Georgia,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Tbilisi,44.793,41.71,41.71,Northern
+GHA,GH,Ghana,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IDA,Accra,-0.20795,5.57045,5.57045,Northern
+GIB,GI,Gibraltar,ECS,Europe & Central Asia,,HIC,High income,Not classified,,,,,Unknown
+GIN,GN,Guinea,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IDA,Conakry,-13.7,9.51667,9.51667,Northern
+GMB,GM,"Gambia, The",SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Banjul,-16.5885,13.4495,13.4495,Northern
+GNB,GW,Guinea-Bissau,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Bissau,-15.1804,11.8037,11.8037,Northern
+GNQ,GQ,Equatorial Guinea,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),UMC,Upper middle income,IBRD,Malabo,8.7741,3.7523,3.7523,Northern
+GRC,GR,Greece,ECS,Europe & Central Asia,,HIC,High income,Not classified,Athens,23.7166,37.9792,37.9792,Northern
+GRD,GD,Grenada,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,Blend,Saint George's,-61.7449,12.0653,12.0653,Northern
+GRL,GL,Greenland,ECS,Europe & Central Asia,,HIC,High income,Not classified,Nuuk,-51.7214,64.1836,64.1836,Northern
+GTM,GT,Guatemala,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,IBRD,Guatemala City,-90.5328,14.6248,14.6248,Northern
+GUM,GU,Guam,EAS,East Asia & Pacific,,HIC,High income,Not classified,Agana,144.794,13.4443,13.4443,Northern
+GUY,GY,Guyana,LCN,Latin America & Caribbean,,HIC,High income,IDA,Georgetown,-58.1548,6.80461,6.80461,Northern
+HKG,HK,"Hong Kong SAR, China",EAS,East Asia & Pacific,,HIC,High income,Not classified,,114.109,22.3964,22.3964,Northern
+HND,HN,Honduras,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),LMC,Lower middle income,IDA,Tegucigalpa,-87.4667,15.1333,15.1333,Northern
+HRV,HR,Croatia,ECS,Europe & Central Asia,,HIC,High income,IBRD,Zagreb,15.9614,45.8069,45.8069,Northern
+HTI,HT,Haiti,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),LMC,Lower middle income,IDA,Port-au-Prince,-72.3288,18.5392,18.5392,Northern
+HUN,HU,Hungary,ECS,Europe & Central Asia,,HIC,High income,Not classified,Budapest,19.0408,47.4984,47.4984,Northern
+IDN,ID,Indonesia,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,IBRD,Jakarta,106.83,-6.19752,6.19752,Southern
+IMN,IM,Isle of Man,ECS,Europe & Central Asia,,HIC,High income,Not classified,Douglas,-4.47928,54.1509,54.1509,Northern
+IND,IN,India,SAS,South Asia,South Asia,LMC,Lower middle income,IBRD,New Delhi,77.225,28.6353,28.6353,Northern
+IRL,IE,Ireland,ECS,Europe & Central Asia,,HIC,High income,Not classified,Dublin,-6.26749,53.3441,53.3441,Northern
+IRN,IR,"Iran, Islamic Rep.",MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",UMC,Upper middle income,IBRD,Tehran,51.4447,35.6878,35.6878,Northern
+IRQ,IQ,Iraq,MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",UMC,Upper middle income,IBRD,Baghdad,44.394,33.3302,33.3302,Northern
+ISL,IS,Iceland,ECS,Europe & Central Asia,,HIC,High income,Not classified,Reykjavik,-21.8952,64.1353,64.1353,Northern
+ISR,IL,Israel,MEA,"Middle East, North Africa, Afghanistan & Pakistan",,HIC,High income,Not classified,,35.2035,31.7717,31.7717,Northern
+ITA,IT,Italy,ECS,Europe & Central Asia,,HIC,High income,Not classified,Rome,12.4823,41.8955,41.8955,Northern
+JAM,JM,Jamaica,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,IBRD,Kingston,-76.792,17.9927,17.9927,Northern
+JOR,JO,Jordan,MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",UMC,Upper middle income,IBRD,Amman,35.9263,31.9497,31.9497,Northern
+JPN,JP,Japan,EAS,East Asia & Pacific,,HIC,High income,Not classified,Tokyo,139.77,35.67,35.67,Northern
+KAZ,KZ,Kazakhstan,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Astana,71.4382,51.1879,51.1879,Northern
+KEN,KE,Kenya,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,Blend,Nairobi,36.8126,-1.27975,1.27975,Southern
+KGZ,KG,Kyrgyz Republic,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),LMC,Lower middle income,IDA,Bishkek,74.6057,42.8851,42.8851,Northern
+KHM,KH,Cambodia,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),LMC,Lower middle income,IDA,Phnom Penh,104.874,11.5556,11.5556,Northern
+KIR,KI,Kiribati,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),LMC,Lower middle income,IDA,Tarawa,172.979,1.32905,1.32905,Northern
+KNA,KN,St. Kitts and Nevis,LCN,Latin America & Caribbean,,HIC,High income,IBRD,Basseterre,-62.7309,17.3,17.3,Northern
+KOR,KR,"Korea, Rep.",EAS,East Asia & Pacific,,HIC,High income,Not classified,Seoul,126.957,37.5323,37.5323,Northern
+KWT,KW,Kuwait,MEA,"Middle East, North Africa, Afghanistan & Pakistan",,HIC,High income,Not classified,Kuwait City,47.9824,29.3721,29.3721,Northern
+LAO,LA,Lao PDR,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),LMC,Lower middle income,IDA,Vientiane,102.177,18.5826,18.5826,Northern
+LBN,LB,Lebanon,MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",LMC,Lower middle income,IBRD,Beirut,35.5134,33.8872,33.8872,Northern
+LBR,LR,Liberia,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Monrovia,-10.7957,6.30039,6.30039,Northern
+LBY,LY,Libya,MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",UMC,Upper middle income,IBRD,Tripoli,13.1072,32.8578,32.8578,Northern
+LCA,LC,St. Lucia,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,Blend,Castries,-60.9832,14.0,14.0,Northern
+LIE,LI,Liechtenstein,ECS,Europe & Central Asia,,HIC,High income,Not classified,Vaduz,9.52148,47.1411,47.1411,Northern
+LKA,LK,Sri Lanka,SAS,South Asia,South Asia,UMC,Upper middle income,IDA,Colombo,79.8528,6.92148,6.92148,Northern
+LSO,LS,Lesotho,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IDA,Maseru,27.7167,-29.5208,29.5208,Southern
+LTU,LT,Lithuania,ECS,Europe & Central Asia,,HIC,High income,Not classified,Vilnius,25.2799,54.6896,54.6896,Northern
+LUX,LU,Luxembourg,ECS,Europe & Central Asia,,HIC,High income,Not classified,Luxembourg,6.1296,49.61,49.61,Northern
+LVA,LV,Latvia,ECS,Europe & Central Asia,,HIC,High income,Not classified,Riga,24.1048,56.9465,56.9465,Northern
+MAC,MO,"Macao SAR, China",EAS,East Asia & Pacific,,HIC,High income,Not classified,,113.55,22.1667,22.1667,Northern
+MAF,MF,St. Martin (French part),LCN,Latin America & Caribbean,,HIC,High income,Not classified,Marigot,,,,Unknown
+MAR,MA,Morocco,MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",LMC,Lower middle income,IBRD,Rabat,-6.8704,33.9905,33.9905,Northern
+MCO,MC,Monaco,ECS,Europe & Central Asia,,HIC,High income,Not classified,Monaco,7.41891,43.7325,43.7325,Northern
+MDA,MD,Moldova,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Chisinau,28.8497,47.0167,47.0167,Northern
+MDG,MG,Madagascar,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Antananarivo,45.7167,-20.4667,20.4667,Southern
+MDV,MV,Maldives,SAS,South Asia,South Asia,UMC,Upper middle income,IDA,Male,73.5109,4.1742,4.1742,Northern
+MEX,MX,Mexico,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,IBRD,Mexico City,-99.1276,19.427,19.427,Northern
+MHL,MH,Marshall Islands,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,IDA,Majuro,171.135,7.11046,7.11046,Northern
+MKD,MK,North Macedonia,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Skopje,21.4361,42.0024,42.0024,Northern
+MLI,ML,Mali,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Bamako,-7.50034,13.5667,13.5667,Northern
+MLT,MT,Malta,MEA,"Middle East, North Africa, Afghanistan & Pakistan",,HIC,High income,Not classified,Valletta,14.5189,35.9042,35.9042,Northern
+MMR,MM,Myanmar,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),LMC,Lower middle income,IDA,Naypyidaw,95.9562,21.914,21.914,Northern
+MNE,ME,Montenegro,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Podgorica,19.2595,42.4602,42.4602,Northern
+MNG,MN,Mongolia,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,IBRD,Ulaanbaatar,106.937,47.9129,47.9129,Northern
+MNP,MP,Northern Mariana Islands,EAS,East Asia & Pacific,,HIC,High income,Not classified,Saipan,145.765,15.1935,15.1935,Northern
+MOZ,MZ,Mozambique,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Maputo,32.5713,-25.9664,25.9664,Southern
+MRT,MR,Mauritania,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IDA,Nouakchott,-15.9824,18.2367,18.2367,Northern
+MUS,MU,Mauritius,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),UMC,Upper middle income,IBRD,Port Louis,57.4977,-20.1605,20.1605,Southern
+MWI,MW,Malawi,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Lilongwe,33.7703,-13.9899,13.9899,Southern
+MYS,MY,Malaysia,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,IBRD,Kuala Lumpur,101.684,3.12433,3.12433,Northern
+NAM,NA,Namibia,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IBRD,Windhoek,17.0931,-22.5648,22.5648,Southern
+NCL,NC,New Caledonia,EAS,East Asia & Pacific,,HIC,High income,Not classified,Noum'ea,166.464,-22.2677,22.2677,Southern
+NER,NE,Niger,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Niamey,2.1073,13.514,13.514,Northern
+NGA,NG,Nigeria,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,Blend,Abuja,7.48906,9.05804,9.05804,Northern
+NIC,NI,Nicaragua,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),LMC,Lower middle income,IDA,Managua,-86.2734,12.1475,12.1475,Northern
+NLD,NL,Netherlands,ECS,Europe & Central Asia,,HIC,High income,Not classified,Amsterdam,4.89095,52.3738,52.3738,Northern
+NOR,NO,Norway,ECS,Europe & Central Asia,,HIC,High income,Not classified,Oslo,10.7387,59.9138,59.9138,Northern
+NPL,NP,Nepal,SAS,South Asia,South Asia,LMC,Lower middle income,IDA,Kathmandu,85.3157,27.6939,27.6939,Northern
+NRU,NR,Naoero,EAS,East Asia & Pacific,,HIC,High income,IBRD,Yaren District,166.920867,-0.5477,0.5477,Southern
+NZL,NZ,New Zealand,EAS,East Asia & Pacific,,HIC,High income,Not classified,Wellington,174.776,-41.2865,41.2865,Southern
+OMN,OM,Oman,MEA,"Middle East, North Africa, Afghanistan & Pakistan",,HIC,High income,Not classified,Muscat,58.5874,23.6105,23.6105,Northern
+PAK,PK,Pakistan,MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",LMC,Lower middle income,Blend,Islamabad,72.8,30.5167,30.5167,Northern
+PAN,PA,Panama,LCN,Latin America & Caribbean,,HIC,High income,IBRD,Panama City,-79.5188,8.99427,8.99427,Northern
+PER,PE,Peru,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,IBRD,Lima,-77.0465,-12.0931,12.0931,Southern
+PHL,PH,Philippines,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,IBRD,Manila,121.035,14.5515,14.5515,Northern
+PLW,PW,Palau,EAS,East Asia & Pacific,,HIC,High income,IBRD,Koror,134.479,7.34194,7.34194,Northern
+PNG,PG,Papua New Guinea,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),LMC,Lower middle income,Blend,Port Moresby,147.194,-9.47357,9.47357,Southern
+POL,PL,Poland,ECS,Europe & Central Asia,,HIC,High income,IBRD,Warsaw,21.02,52.26,52.26,Northern
+PRI,PR,Puerto Rico (US),LCN,Latin America & Caribbean,,HIC,High income,Not classified,San Juan,-66.0,18.23,18.23,Northern
+PRK,KP,"Korea, Dem. People's Rep.",EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),LIC,Low income,Not classified,Pyongyang,125.754,39.0319,39.0319,Northern
+PRT,PT,Portugal,ECS,Europe & Central Asia,,HIC,High income,Not classified,Lisbon,-9.13552,38.7072,38.7072,Northern
+PRY,PY,Paraguay,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,IBRD,Asuncion,-57.6362,-25.3005,25.3005,Southern
+PSE,PS,West Bank and Gaza,MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",LMC,Lower middle income,Not classified,,,,,Unknown
+PYF,PF,French Polynesia,EAS,East Asia & Pacific,,HIC,High income,Not classified,Papeete,-149.57,-17.535,17.535,Southern
+QAT,QA,Qatar,MEA,"Middle East, North Africa, Afghanistan & Pakistan",,HIC,High income,Not classified,Doha,51.5082,25.2948,25.2948,Northern
+ROU,RO,Romania,ECS,Europe & Central Asia,,HIC,High income,IBRD,Bucharest,26.0979,44.4479,44.4479,Northern
+RUS,RU,Russian Federation,ECS,Europe & Central Asia,,HIC,High income,IBRD,Moscow,37.6176,55.7558,55.7558,Northern
+RWA,RW,Rwanda,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Kigali,30.0587,-1.95325,1.95325,Southern
+SAU,SA,Saudi Arabia,MEA,"Middle East, North Africa, Afghanistan & Pakistan",,HIC,High income,Not classified,Riyadh,46.6977,24.6748,24.6748,Northern
+SDN,SD,Sudan,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Khartoum,32.5363,15.5932,15.5932,Northern
+SEN,SN,Senegal,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IDA,Dakar,-17.4734,14.7247,14.7247,Northern
+SGP,SG,Singapore,EAS,East Asia & Pacific,,HIC,High income,Not classified,Singapore,103.85,1.28941,1.28941,Northern
+SLB,SB,Solomon Islands,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),LMC,Lower middle income,IDA,Honiara,159.949,-9.42676,9.42676,Southern
+SLE,SL,Sierra Leone,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Freetown,-13.2134,8.4821,8.4821,Northern
+SLV,SV,El Salvador,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,IBRD,San Salvador,-89.2073,13.7034,13.7034,Northern
+SMR,SM,San Marino,ECS,Europe & Central Asia,,HIC,High income,Not classified,San Marino,12.4486,43.9322,43.9322,Northern
+SOM,SO,"Somalia, Fed. Rep.",SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Mogadishu,45.3254,2.07515,2.07515,Northern
+SRB,RS,Serbia,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Belgrade,20.4656,44.8024,44.8024,Northern
+SSD,SS,South Sudan,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Juba,31.6,4.85,4.85,Northern
+STP,ST,Sao Tome and Principe,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IDA,Sao Tome,6.6071,0.20618,0.20618,Northern
+SUR,SR,Suriname,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,Blend,Paramaribo,-55.1679,5.8232,5.8232,Northern
+SVK,SK,Slovak Republic,ECS,Europe & Central Asia,,HIC,High income,Not classified,Bratislava,17.1073,48.1484,48.1484,Northern
+SVN,SI,Slovenia,ECS,Europe & Central Asia,,HIC,High income,Not classified,Ljubljana,14.5044,46.0546,46.0546,Northern
+SWE,SE,Sweden,ECS,Europe & Central Asia,,HIC,High income,Not classified,Stockholm,18.0645,59.3327,59.3327,Northern
+SWZ,SZ,Eswatini,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,Blend,Mbabane,31.4659,-26.5225,26.5225,Southern
+SXM,SX,Sint Maarten (Dutch part),LCN,Latin America & Caribbean,,HIC,High income,Not classified,Philipsburg,,,,Unknown
+SYC,SC,Seychelles,SSF,Sub-Saharan Africa,,HIC,High income,IBRD,Victoria,55.4466,-4.6309,4.6309,Southern
+SYR,SY,Syrian Arab Republic,MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",LIC,Low income,IDA,Damascus,36.3119,33.5146,33.5146,Northern
+TCA,TC,Turks and Caicos Islands,LCN,Latin America & Caribbean,,HIC,High income,Not classified,Grand Turk,-71.141389,21.4602778,21.4602778,Northern
+TCD,TD,Chad,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,N'Djamena,15.0445,12.1048,12.1048,Northern
+TGO,TG,Togo,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IDA,Lome,1.2255,6.1228,6.1228,Northern
+THA,TH,Thailand,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,IBRD,Bangkok,100.521,13.7308,13.7308,Northern
+TJK,TJ,Tajikistan,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),LMC,Lower middle income,IDA,Dushanbe,68.7864,38.5878,38.5878,Northern
+TKM,TM,Turkmenistan,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Ashgabat,58.3794,37.9509,37.9509,Northern
+TLS,TL,Timor-Leste,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),LMC,Lower middle income,Blend,Dili,125.567,-8.56667,8.56667,Southern
+TON,TO,Tonga,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,IDA,Nuku'alofa,-175.216,-21.136,21.136,Southern
+TTO,TT,Trinidad and Tobago,LCN,Latin America & Caribbean,,HIC,High income,IBRD,Port-of-Spain,-61.4789,10.6596,10.6596,Northern
+TUN,TN,Tunisia,MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",LMC,Lower middle income,IBRD,Tunis,10.21,36.7899,36.7899,Northern
+TUR,TR,Turkiye,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Ankara,32.3606,39.7153,39.7153,Northern
+TUV,TV,Tuvalu,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,IDA,Funafuti,179.089567,-8.6314877,8.6314877,Southern
+TZA,TZ,Tanzania,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IDA,Dodoma,35.7382,-6.17486,6.17486,Southern
+UGA,UG,Uganda,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LIC,Low income,IDA,Kampala,32.5729,0.314269,0.314269,Northern
+UKR,UA,Ukraine,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IBRD,Kiev,30.5038,50.4536,50.4536,Northern
+URY,UY,Uruguay,LCN,Latin America & Caribbean,,HIC,High income,IBRD,Montevideo,-56.0675,-34.8941,34.8941,Southern
+USA,US,United States,NAC,North America,,HIC,High income,Not classified,Washington D.C.,-77.032,38.8895,38.8895,Northern
+UZB,UZ,Uzbekistan,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),LMC,Lower middle income,Blend,Tashkent,69.269,41.3052,41.3052,Northern
+VCT,VC,St. Vincent and the Grenadines,LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),UMC,Upper middle income,Blend,Kingstown,-61.2653,13.2035,13.2035,Northern
+VEN,VE,"Venezuela, RB",LCN,Latin America & Caribbean,Latin America & Caribbean (excluding high income),LMC,Lower middle income,IBRD,Caracas,-69.8371,9.08165,9.08165,Northern
+VGB,VG,British Virgin Islands,LCN,Latin America & Caribbean,,HIC,High income,Not classified,Road Town,-64.623056,18.431389,18.431389,Northern
+VIR,VI,Virgin Islands (U.S.),LCN,Latin America & Caribbean,,HIC,High income,Not classified,Charlotte Amalie,-64.8963,18.3358,18.3358,Northern
+VNM,VN,Viet Nam,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,IBRD,Hanoi,105.825,21.0069,21.0069,Northern
+VUT,VU,Vanuatu,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),LMC,Lower middle income,IDA,Port-Vila,168.321,-17.7404,17.7404,Southern
+WSM,WS,Samoa,EAS,East Asia & Pacific,East Asia & Pacific (excluding high income),UMC,Upper middle income,IDA,Apia,-171.752,-13.8314,13.8314,Southern
+XKX,XK,Kosovo,ECS,Europe & Central Asia,Europe & Central Asia (excluding high income),UMC,Upper middle income,IDA,Pristina,20.926,42.565,42.565,Northern
+YEM,YE,"Yemen, Rep.",MEA,"Middle East, North Africa, Afghanistan & Pakistan","Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",LIC,Low income,IDA,Sana'a,44.2075,15.352,15.352,Northern
+ZAF,ZA,South Africa,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),UMC,Upper middle income,IBRD,Pretoria,28.1871,-25.746,25.746,Southern
+ZMB,ZM,Zambia,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,IDA,Lusaka,28.2937,-15.3982,15.3982,Southern
+ZWE,ZW,Zimbabwe,SSF,Sub-Saharan Africa,Sub-Saharan Africa (excluding high income),LMC,Lower middle income,Blend,Harare,31.0672,-17.8312,17.8312,Southern

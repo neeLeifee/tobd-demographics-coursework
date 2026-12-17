@@ -1,0 +1,432 @@
+{
+  "etl": {
+    "mode": "full",
+    "total_etl_seconds": 101.4,
+    "extract_seconds": {
+      "WB_XML_Countries": 1.908,
+      "UN_RSS_XML": 0.876,
+      "WB_WDI_Relational": 63.053,
+      "WHO_GHO_JSON": 8.857,
+      "OpenAlex_GDELT_Text": 22.821
+    },
+    "source_counts": {
+      "countries_xml": 217,
+      "un_rss_items": 30,
+      "wdi_observations": 91350,
+      "who_gho_records": 44678,
+      "text_documents": 790,
+      "text_matched_countries": 85
+    },
+    "transform_seconds": 0.3998,
+    "rows_total": 5425,
+    "countries_total": 217,
+    "years_range": [
+      2000,
+      2024
+    ],
+    "missing_before_clean": {
+      "gdp_per_capita_ppp": 0.0938,
+      "who_hale": 0.1816,
+      "who_infant_mortality": 0.0968,
+      "who_doctors_10k": 0.4422,
+      "who_ncd_mortality": 0.1816,
+      "health_exp_pc": 0.1593,
+      "unemployment": 0.1399,
+      "secondary_enroll": 0.3285
+    },
+    "missing_after_clean": {
+      "gdp_per_capita_ppp": 0.089,
+      "who_hale": 0.1475,
+      "who_infant_mortality": 0.0968,
+      "who_doctors_10k": 0.1781,
+      "who_ncd_mortality": 0.1475,
+      "health_exp_pc": 0.1226,
+      "unemployment": 0.1382,
+      "secondary_enroll": 0.1606
+    },
+    "storage_benchmark": {
+      "Parquet": {
+        "write_s": 0.2503,
+        "read_s": 0.0039,
+        "size_kb": 899.9
+      },
+      "CSV": {
+        "write_s": 0.1014,
+        "read_s": 0.025,
+        "size_kb": 2305.1
+      },
+      "JSON": {
+        "write_s": 0.0491,
+        "read_s": 0.0771,
+        "size_kb": 6200.4
+      },
+      "SQLite": {
+        "write_s": 2.0342,
+        "read_s": 0.0461,
+        "size_kb": 15072.0
+      }
+    }
+  },
+  "sample": {
+    "panel_rows": 5425,
+    "panel_cols": 46,
+    "panel_countries": 217,
+    "clustered_countries_2020_2024": 207,
+    "years_min": 2000,
+    "years_max": 2024
+  },
+  "nlp": {
+    "total_docs": 790,
+    "tfidf_features": 1200,
+    "tfidf_ms": 270.72,
+    "nmf_ms": 40.15,
+    "topics": [
+      {
+        "Тема": "Тема 1",
+        "Топ-8 ключевых слов (TF-IDF + NMF)": "population, demographic, depopulation, migration, rural, aging, development, areas"
+      },
+      {
+        "Тема": "Тема 2",
+        "Топ-8 ключевых слов (TF-IDF + NMF)": "life, life expectancy, expectancy, health, years, mortality, le, countries"
+      },
+      {
+        "Тема": "Тема 3",
+        "Топ-8 ключевых слов (TF-IDF + NMF)": "fertility, rate, birth, fertility rate, rates, china, decline, family"
+      },
+      {
+        "Тема": "Тема 4",
+        "Топ-8 ключевых слов (TF-IDF + NMF)": "mortality, infant, infant mortality, health, mortality rates, socioeconomic, mortality rate, rates"
+      },
+      {
+        "Тема": "Тема 5",
+        "Топ-8 ключевых слов (TF-IDF + NMF)": "urbanization, urban, migration, growth, cities, rural, economic, development"
+      }
+    ]
+  },
+  "merge_benchmark": [
+    {
+      "Метод слияния": "pandas (pivot + merge)",
+      "Среднее время, мс": 14.6,
+      "Мин. время, мс": 12.04
+    },
+    {
+      "Метод слияния": "SQLite (indexed SQL JOIN + GROUP BY)",
+      "Среднее время, мс": 187.99,
+      "Мин. время, мс": 130.68
+    }
+  ],
+  "clustering": {
+    "k_opt": 3,
+    "pca_var_explained_pct": [
+      73.08,
+      13.51,
+      86.6
+    ],
+    "k_selection": [
+      {
+        "k": 2,
+        "Inertia": 939.3,
+        "Silhouette": 0.4509,
+        "Calinski-Harabasz": 246.8,
+        "Davies-Bouldin": 0.8363
+      },
+      {
+        "k": 3,
+        "Inertia": 672.8,
+        "Silhouette": 0.3568,
+        "Calinski-Harabasz": 211.8,
+        "Davies-Bouldin": 1.0102
+      },
+      {
+        "k": 4,
+        "Inertia": 574.6,
+        "Silhouette": 0.2931,
+        "Calinski-Harabasz": 176.1,
+        "Davies-Bouldin": 1.1239
+      },
+      {
+        "k": 5,
+        "Inertia": 500.9,
+        "Silhouette": 0.2618,
+        "Calinski-Harabasz": 158.2,
+        "Davies-Bouldin": 1.1702
+      },
+      {
+        "k": 6,
+        "Inertia": 448.6,
+        "Silhouette": 0.2545,
+        "Calinski-Harabasz": 145.3,
+        "Davies-Bouldin": 1.2245
+      },
+      {
+        "k": 7,
+        "Inertia": 397.6,
+        "Silhouette": 0.258,
+        "Calinski-Harabasz": 140.2,
+        "Davies-Bouldin": 1.1479
+      },
+      {
+        "k": 8,
+        "Inertia": 370.5,
+        "Silhouette": 0.2451,
+        "Calinski-Harabasz": 130.4,
+        "Davies-Bouldin": 1.2456
+      }
+    ],
+    "algorithm_comparison": [
+      {
+        "Алгоритм": "K-Means (k=3)",
+        "Кластеров": 3,
+        "Шум (стран)": 0,
+        "Silhouette (↑)": 0.3568,
+        "Davies-Bouldin (↓)": 1.0102,
+        "Calinski-Harabasz (↑)": 211.8,
+        "Время, мс": 149.37
+      },
+      {
+        "Алгоритм": "Agglomerative Ward (k=3)",
+        "Кластеров": 3,
+        "Шум (стран)": 0,
+        "Silhouette (↑)": 0.3367,
+        "Davies-Bouldin (↓)": 1.0527,
+        "Calinski-Harabasz (↑)": 198.9,
+        "Время, мс": 2.34
+      },
+      {
+        "Алгоритм": "Gaussian Mixture (k=3)",
+        "Кластеров": 3,
+        "Шум (стран)": 0,
+        "Silhouette (↑)": 0.3093,
+        "Davies-Bouldin (↓)": 1.1121,
+        "Calinski-Harabasz (↑)": 184.6,
+        "Время, мс": 152.95
+      },
+      {
+        "Алгоритм": "BIRCH (k=3)",
+        "Кластеров": 3,
+        "Шум (стран)": 0,
+        "Silhouette (↑)": 0.3176,
+        "Davies-Bouldin (↓)": 1.0357,
+        "Calinski-Harabasz (↑)": 186.6,
+        "Время, мс": 3.88
+      },
+      {
+        "Алгоритм": "DBSCAN (eps=1.6, min=5)",
+        "Кластеров": 1,
+        "Шум (стран)": 11,
+        "Silhouette (↑)": NaN,
+        "Davies-Bouldin (↓)": NaN,
+        "Calinski-Harabasz (↑)": NaN,
+        "Время, мс": 3.33
+      }
+    ],
+    "profiles_median": [
+      {
+        "cluster_name": "К1: Постиндустриальные развитые (старение и низкий СКР)",
+        "Стран (n)": 78,
+        "gdp_per_capita_ppp": 45515.65,
+        "life_expectancy": 79.14,
+        "who_hale": 68.25,
+        "fertility_total": 1.45,
+        "birth_rate": 9.25,
+        "death_rate": 9.8,
+        "who_infant_mortality": 3.47,
+        "pop_65plus": 17.53,
+        "pop_0_14": 15.98,
+        "urban_share": 78.51,
+        "natural_increase": -0.29,
+        "dependency_ratio": 52.24
+      },
+      {
+        "cluster_name": "К2: Переходные экономики (средний этап демографического перехода)",
+        "Стран (n)": 77,
+        "gdp_per_capita_ppp": 13922.42,
+        "life_expectancy": 73.25,
+        "who_hale": 63.5,
+        "fertility_total": 2.2,
+        "birth_rate": 16.91,
+        "death_rate": 6.1,
+        "who_infant_mortality": 13.5,
+        "pop_65plus": 6.22,
+        "pop_0_14": 26.79,
+        "urban_share": 63.48,
+        "natural_increase": 10.65,
+        "dependency_ratio": 51.31
+      },
+      {
+        "cluster_name": "К3: Молодые развивающиеся (высокая рождаемость и нагрузка)",
+        "Стран (n)": 52,
+        "gdp_per_capita_ppp": 3132.08,
+        "life_expectancy": 64.07,
+        "who_hale": 55.1,
+        "fertility_total": 4.08,
+        "birth_rate": 31.46,
+        "death_rate": 7.33,
+        "who_infant_mortality": 41.73,
+        "pop_65plus": 3.12,
+        "pop_0_14": 41.02,
+        "urban_share": 37.81,
+        "natural_increase": 24.02,
+        "dependency_ratio": 78.33
+      }
+    ],
+    "kruskal_significant_count": 12,
+    "income_crosstab": {
+      "High income": {
+        "К1: Постиндустриальные развитые (старение и низкий СКР)": 62,
+        "К2: Переходные экономики (средний этап демографического перехода)": 14,
+        "К3: Молодые развивающиеся (высокая рождаемость и нагрузка)": 0
+      },
+      "Upper middle income": {
+        "К1: Постиндустриальные развитые (старение и низкий СКР)": 16,
+        "К2: Переходные экономики (средний этап демографического перехода)": 41,
+        "К3: Молодые развивающиеся (высокая рождаемость и нагрузка)": 2
+      },
+      "Lower middle income": {
+        "К1: Постиндустриальные развитые (старение и низкий СКР)": 0,
+        "К2: Переходные экономики (средний этап демографического перехода)": 20,
+        "К3: Молодые развивающиеся (высокая рождаемость и нагрузка)": 27
+      },
+      "Low income": {
+        "К1: Постиндустриальные развитые (старение и низкий СКР)": 0,
+        "К2: Переходные экономики (средний этап демографического перехода)": 2,
+        "К3: Молодые развивающиеся (высокая рождаемость и нагрузка)": 23
+      }
+    },
+    "income_chi2": 191.83,
+    "income_ari": 0.3706,
+    "income_nmi": 0.4275,
+    "stability_minus_2y": {
+      "ari": 0.9548,
+      "nmi": 0.9295,
+      "n_countries": 207
+    },
+    "stability_minus_4y": {
+      "ari": 0.9393,
+      "nmi": 0.9119,
+      "n_countries": 207
+    }
+  },
+  "risks": {
+    "risk_a_count": 63,
+    "risk_a_pct": 30.4,
+    "risk_a_examples": [
+      "Japan",
+      "Italy",
+      "Puerto Rico (US)",
+      "Portugal",
+      "Finland",
+      "Greece",
+      "Croatia",
+      "Germany",
+      "Serbia",
+      "Bulgaria"
+    ],
+    "risk_b_count": 41,
+    "risk_b_pct": 19.8,
+    "risk_b_examples": [
+      "Central African Republic",
+      "South Sudan",
+      "Somalia, Fed. Rep.",
+      "Nigeria",
+      "Niger",
+      "Liberia",
+      "Guinea",
+      "Zimbabwe",
+      "Lesotho",
+      "Chad"
+    ]
+  },
+  "supervised_ml": {
+    "classification_comparison": [
+      {
+        "Модель": "RandomForest",
+        "ROC-AUC (CV)": 0.9435,
+        "F1-score (CV)": 0.7811,
+        "Accuracy (CV)": 0.8789,
+        "Обучение, мс": 149.1,
+        "Инференс, мс": 9.79
+      },
+      {
+        "Модель": "GradientBoosting",
+        "ROC-AUC (CV)": 0.9358,
+        "F1-score (CV)": 0.7889,
+        "Accuracy (CV)": 0.8743,
+        "Обучение, мс": 103.55,
+        "Инференс, мс": 1.51
+      },
+      {
+        "Модель": "LogisticRegression",
+        "ROC-AUC (CV)": 0.9296,
+        "F1-score (CV)": 0.7674,
+        "Accuracy (CV)": 0.8693,
+        "Обучение, мс": 3.96,
+        "Инференс, мс": 0.97
+      },
+      {
+        "Модель": "MLP (Neural Net)",
+        "ROC-AUC (CV)": 0.9246,
+        "F1-score (CV)": 0.7768,
+        "Accuracy (CV)": 0.8695,
+        "Обучение, мс": 183.86,
+        "Инференс, мс": 0.88
+      }
+    ],
+    "regression_comparison": [
+      {
+        "Регрессия (life_expectancy)": "Ridge Regression",
+        "R2 (CV)": 0.8624,
+        "MAE, лет (CV)": 1.97,
+        "Обучение, мс": 1.44
+      },
+      {
+        "Регрессия (life_expectancy)": "RandomForestRegressor",
+        "R2 (CV)": 0.8835,
+        "MAE, лет (CV)": 1.7,
+        "Обучение, мс": 176.3
+      }
+    ],
+    "top_features": [
+      {
+        "Признак": "abs_latitude",
+        "Важность": 0.21582006052409872
+      },
+      {
+        "Признак": "who_infant_mortality",
+        "Важность": 0.21530707922527922
+      },
+      {
+        "Признак": "health_exp_pc",
+        "Важность": 0.14069543200269966
+      },
+      {
+        "Признак": "who_doctors_10k",
+        "Важность": 0.10467631934818249
+      },
+      {
+        "Признак": "secondary_enroll",
+        "Важность": 0.09130556398893536
+      },
+      {
+        "Признак": "log_gdp_pc",
+        "Важность": 0.09088374789761396
+      },
+      {
+        "Признак": "text_doc_count",
+        "Важность": 0.04586275457994868
+      },
+      {
+        "Признак": "urban_share",
+        "Важность": 0.04471684673918425
+      },
+      {
+        "Признак": "who_ncd_mortality",
+        "Важность": 0.027867168949528776
+      },
+      {
+        "Признак": "unemployment",
+        "Важность": 0.022865026744528845
+      }
+    ]
+  }
+}
