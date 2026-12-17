@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import streamlit as st
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -84,12 +85,13 @@ filt_p = panel[
 ].copy()
 
 # --- KPI-строка ---
+overlap_cnt = int(((filt_c["risk_aging_depop"] == 1) & (filt_c["risk_high_pressure"] == 1)).sum())
 k1, k2, k3, k4, k5 = st.columns(5)
-k1.metric("Стран в выборке", f"{len(filt_c)}", f"из {len(clusters)} (порог ≥150)")
-k2.metric("Медианный СКР", f"{filt_c['fertility_total'].median():.2f}", "порог воспроизв. 2.1")
+k1.metric("Стран и территорий", f"{len(filt_c)}", f"из {len(clusters)} (порог ≥150)")
+k2.metric("Кластеров (k ∈ [3; 7])", "3", f"Silh 0.357 · ARI −2г = {summary['clustering']['stability_minus_2y']['ari']:.3f}")
 k3.metric("Медианная ОПЖ / HALE", f"{filt_c['life_expectancy'].median():.1f} / {filt_c['who_hale'].median():.1f} л.")
-k4.metric("Риск А (старение/депоп.)", f"{int(filt_c['risk_aging_depop'].sum())} стран", f"{filt_c['risk_aging_depop'].mean()*100:.1f}%")
-k5.metric("Риск Б (дет. смертн./нагр.)", f"{int(filt_c['risk_high_pressure'].sum())} стран", f"{filt_c['risk_high_pressure'].mean()*100:.1f}%")
+k4.metric("Риск А (старение/депоп.)", f"{int(filt_c['risk_aging_depop'].sum())} страны", f"{filt_c['risk_aging_depop'].mean()*100:.1f}% · ∩ Риск Б = {overlap_cnt}")
+k5.metric("Риск Б (дет. смертн./нагр.)", f"{int(filt_c['risk_high_pressure'].sum())} страна", f"{filt_c['risk_high_pressure'].mean()*100:.1f}% · 100% в К3")
 
 st.divider()
 
@@ -201,9 +203,70 @@ with tab3:
             ].round(1)
         st.dataframe(tbl, height=400, width="stretch")
 
-# === РАЗРЕЗ 4: ПРОВЕРКА ГИПОТЕЗЫ «1/2/3 МИР» ===
+    # Соотношение групп риска и кластеров (ответ на вопрос о пересечении 63 и 41)
+    ct_rk = pd.crosstab(filt_c["cluster_name"], filt_c["risk_group"]).reset_index()
+    fig_rk_cl = go.Figure()
+    for col_nm, clr in [
+        ("Риск А: старение и депопуляция", "#1B365D"),
+        ("Риск Б: выс. дет. смертность и нагрузка", "#D95F43"),
+        ("Умеренный / переходный профиль", "#CBD5E1"),
+    ]:
+        if col_nm in ct_rk.columns:
+            fig_rk_cl.add_bar(name=col_nm, x=ct_rk["cluster_name"], y=ct_rk[col_nm], marker_color=clr, text=ct_rk[col_nm], textposition="inside")
+    fig_rk_cl.update_layout(
+        barmode="stack", height=320, yaxis_title="Число стран",
+        title=f"Распределение групп риска по кластерам (пересечение Риск А ∩ Риск Б = {overlap_cnt} стран)",
+        legend=dict(orientation="h", y=-0.3),
+    )
+    st.plotly_chart(fig_rk_cl, width="stretch")
+    st.info(
+        "**Пояснение к KPI (63 + 41 = 104 уникальные страны):** группы Риск А и Риск Б не пересекаются (0 общих стран) "
+        "и локализованы в полярных кластерах: 61 из 63 стран Риска А входят в К1 (ещё 2 — в К2), а все 41 страна Риска Б (100%) — в К3."
+    )
+
+# === РАЗРЕЗ 4: ПРОВЕРКА ГИПОТЕЗЫ «1/2/3 МИР» И ОБОСНОВАНИЕ k=3 ===
 with tab4:
-    st.subheader("Разрез 4. Проверка гипотезы «1/2/3 мир»: Кластеры vs Группы дохода ВБ и PCA")
+    st.subheader("Разрез 4. Обоснование выбора k = 3 (почему не 4–5) и проверка гипотезы «1/2/3 мир»")
+    k_stab_df = pd.DataFrame(summary["clustering"]["k_stability_2_7"])
+    fig_k = make_subplots(specs=[[{"secondary_y": True}]])
+    fig_k.add_trace(
+        go.Scatter(
+            x=k_stab_df["k"], y=k_stab_df["Silhouette"], mode="lines+markers+text",
+            name="Silhouette (↑)", line=dict(color="#1B365D", width=3),
+            text=[f"{v:.3f}" for v in k_stab_df["Silhouette"]], textposition="top center",
+        ),
+        secondary_y=False,
+    )
+    fig_k.add_trace(
+        go.Scatter(
+            x=k_stab_df["k"], y=k_stab_df["ARI_m2y"], mode="lines+markers+text",
+            name="Устойчивость ARI −2г (↑)", line=dict(color="#2A9D8F", width=3),
+            text=[f"{v:.3f}" for v in k_stab_df["ARI_m2y"]], textposition="bottom center",
+        ),
+        secondary_y=False,
+    )
+    fig_k.add_trace(
+        go.Scatter(
+            x=k_stab_df["k"], y=k_stab_df["Inertia"], mode="lines+markers",
+            name="Inertia / Локоть (↓)", line=dict(color="#D95F43", width=2, dash="dot"),
+        ),
+        secondary_y=True,
+    )
+    fig_k.add_vline(x=3, line_dash="dash", line_color="#1B365D", annotation_text="Оптимум k=3 в [3; 7]")
+    fig_k.update_layout(
+        height=350, xaxis=dict(title="Число кластеров k", dtick=1),
+        title="Выбор числа кластеров в диапазоне [3; 7]: Силуэт, Устойчивость ARI (−2 года) и Inertia",
+        legend=dict(orientation="h", y=-0.25),
+    )
+    fig_k.update_yaxes(title_text="Silhouette / ARI", range=[0.15, 1.08], secondary_y=False)
+    fig_k.update_yaxes(title_text="Inertia (WCSS)", secondary_y=True)
+    st.plotly_chart(fig_k, width="stretch")
+    st.info(
+        "**Почему выбрано k = 3, а не 4–5:** в допустимом диапазоне [3; 7] значение k = 3 одновременно даёт максимум Силуэта "
+        "(0.357 vs 0.293 при k=4 и 0.260 при k=5), главный излом Inertia (метод локтя), минимум Davies–Bouldin (1.010) "
+        "и максимальную устойчивость при сдвиге на −2 года (ARI = 0.955 vs падение до 0.463 при k=4 и 0.868 при k=5)."
+    )
+
     col1, col2 = st.columns(2)
     with col1:
         inc_order = ["High income", "Upper middle income", "Lower middle income", "Low income"]

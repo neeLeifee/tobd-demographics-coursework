@@ -78,8 +78,8 @@
   "nlp": {
     "total_docs": 790,
     "tfidf_features": 1200,
-    "tfidf_ms": 270.72,
-    "nmf_ms": 40.15,
+    "tfidf_ms": 182.86,
+    "nmf_ms": 26.92,
     "topics": [
       {
         "Тема": "Тема 1",
@@ -106,13 +106,13 @@
   "merge_benchmark": [
     {
       "Метод слияния": "pandas (pivot + merge)",
-      "Среднее время, мс": 14.6,
-      "Мин. время, мс": 12.04
+      "Среднее время, мс": 10.9,
+      "Мин. время, мс": 10.02
     },
     {
       "Метод слияния": "SQLite (indexed SQL JOIN + GROUP BY)",
-      "Среднее время, мс": 187.99,
-      "Мин. время, мс": 130.68
+      "Среднее время, мс": 117.74,
+      "Мин. время, мс": 112.65
     }
   ],
   "clustering": {
@@ -181,7 +181,7 @@
         "Silhouette (↑)": 0.3568,
         "Davies-Bouldin (↓)": 1.0102,
         "Calinski-Harabasz (↑)": 211.8,
-        "Время, мс": 149.37
+        "Время, мс": 122.61
       },
       {
         "Алгоритм": "Agglomerative Ward (k=3)",
@@ -190,7 +190,7 @@
         "Silhouette (↑)": 0.3367,
         "Davies-Bouldin (↓)": 1.0527,
         "Calinski-Harabasz (↑)": 198.9,
-        "Время, мс": 2.34
+        "Время, мс": 0.98
       },
       {
         "Алгоритм": "Gaussian Mixture (k=3)",
@@ -199,7 +199,7 @@
         "Silhouette (↑)": 0.3093,
         "Davies-Bouldin (↓)": 1.1121,
         "Calinski-Harabasz (↑)": 184.6,
-        "Время, мс": 152.95
+        "Время, мс": 143.8
       },
       {
         "Алгоритм": "BIRCH (k=3)",
@@ -208,7 +208,7 @@
         "Silhouette (↑)": 0.3176,
         "Davies-Bouldin (↓)": 1.0357,
         "Calinski-Harabasz (↑)": 186.6,
-        "Время, мс": 3.88
+        "Время, мс": 6.17
       },
       {
         "Алгоритм": "DBSCAN (eps=1.6, min=5)",
@@ -217,7 +217,7 @@
         "Silhouette (↑)": NaN,
         "Davies-Bouldin (↓)": NaN,
         "Calinski-Harabasz (↑)": NaN,
-        "Время, мс": 3.33
+        "Время, мс": 2.63
       }
     ],
     "profiles_median": [
@@ -271,6 +271,83 @@
       }
     ],
     "kruskal_significant_count": 12,
+    "kruskal_external": [
+      {
+        "Внешний признак": "who_doctors_10k",
+        "H-статистика": 140.74,
+        "p-value": "2.75e-31",
+        "Значим (p<0.001)": "Да"
+      },
+      {
+        "Внешний признак": "health_exp_pc",
+        "H-статистика": 144.23,
+        "p-value": "4.79e-32",
+        "Значим (p<0.001)": "Да"
+      },
+      {
+        "Внешний признак": "secondary_enroll",
+        "H-статистика": 97.07,
+        "p-value": "8.37e-22",
+        "Значим (p<0.001)": "Да"
+      },
+      {
+        "Внешний признак": "abs_latitude",
+        "H-статистика": 89.03,
+        "p-value": "4.65e-20",
+        "Значим (p<0.001)": "Да"
+      },
+      {
+        "Внешний признак": "who_ncd_mortality",
+        "H-статистика": 61.51,
+        "p-value": "4.40e-14",
+        "Значим (p<0.001)": "Да"
+      },
+      {
+        "Внешний признак": "unhealthy_life_years",
+        "H-статистика": 51.14,
+        "p-value": "7.86e-12",
+        "Значим (p<0.001)": "Да"
+      },
+      {
+        "Внешний признак": "text_doc_count",
+        "H-статистика": 35.44,
+        "p-value": "2.02e-08",
+        "Значим (p<0.001)": "Да"
+      },
+      {
+        "Внешний признак": "unemployment",
+        "H-статистика": 1.19,
+        "p-value": "5.51e-01",
+        "Значим (p<0.001)": "Нет"
+      }
+    ],
+    "kruskal_external_sig_count": 7,
+    "imputation_sensitivity": {
+      "ari_global_median": 0.968,
+      "ari_knn5": 0.968
+    },
+    "k2_profiles": [
+      {
+        "k2_lbl": 0,
+        "Объектов (n)": 81,
+        "gdp_per_capita_ppp": 5358.73,
+        "life_expectancy": 66.48,
+        "fertility_total": 3.7,
+        "pop_65plus": 3.59,
+        "who_infant_mortality": 34.3,
+        "natural_increase": 21.8
+      },
+      {
+        "k2_lbl": 1,
+        "Объектов (n)": 126,
+        "gdp_per_capita_ppp": 33520.81,
+        "life_expectancy": 77.16,
+        "fertility_total": 1.55,
+        "pop_65plus": 13.14,
+        "who_infant_mortality": 5.44,
+        "natural_increase": 2.1
+      }
+    ],
     "income_crosstab": {
       "High income": {
         "К1: Постиндустриальные развитые (старение и низкий СКР)": 62,
@@ -294,6 +371,9 @@
       }
     },
     "income_chi2": 191.83,
+    "income_chi2_dof": 6,
+    "income_chi2_min_expected": 6.28,
+    "income_cramer_v": 0.6807,
     "income_ari": 0.3706,
     "income_nmi": 0.4275,
     "stability_minus_2y": {
@@ -304,6 +384,11 @@
     "stability_minus_4y": {
       "ari": 0.9393,
       "nmi": 0.9119,
+      "n_countries": 207
+    },
+    "stability_center_minus_2y": {
+      "ari": 0.984,
+      "nmi": 0.9762,
       "n_countries": 207
     }
   },
@@ -344,32 +429,32 @@
         "ROC-AUC (CV)": 0.9435,
         "F1-score (CV)": 0.7811,
         "Accuracy (CV)": 0.8789,
-        "Обучение, мс": 149.1,
-        "Инференс, мс": 9.79
+        "Обучение, мс": 128.3,
+        "Инференс, мс": 8.49
       },
       {
         "Модель": "GradientBoosting",
         "ROC-AUC (CV)": 0.9358,
         "F1-score (CV)": 0.7889,
         "Accuracy (CV)": 0.8743,
-        "Обучение, мс": 103.55,
-        "Инференс, мс": 1.51
+        "Обучение, мс": 86.75,
+        "Инференс, мс": 0.9
       },
       {
         "Модель": "LogisticRegression",
         "ROC-AUC (CV)": 0.9296,
         "F1-score (CV)": 0.7674,
         "Accuracy (CV)": 0.8693,
-        "Обучение, мс": 3.96,
-        "Инференс, мс": 0.97
+        "Обучение, мс": 4.04,
+        "Инференс, мс": 0.6
       },
       {
         "Модель": "MLP (Neural Net)",
         "ROC-AUC (CV)": 0.9246,
         "F1-score (CV)": 0.7768,
         "Accuracy (CV)": 0.8695,
-        "Обучение, мс": 183.86,
-        "Инференс, мс": 0.88
+        "Обучение, мс": 137.69,
+        "Инференс, мс": 0.81
       }
     ],
     "regression_comparison": [
@@ -377,13 +462,13 @@
         "Регрессия (life_expectancy)": "Ridge Regression",
         "R2 (CV)": 0.8624,
         "MAE, лет (CV)": 1.97,
-        "Обучение, мс": 1.44
+        "Обучение, мс": 1.37
       },
       {
         "Регрессия (life_expectancy)": "RandomForestRegressor",
         "R2 (CV)": 0.8835,
         "MAE, лет (CV)": 1.7,
-        "Обучение, мс": 176.3
+        "Обучение, мс": 147.58
       }
     ],
     "top_features": [
@@ -427,6 +512,16 @@
         "Признак": "unemployment",
         "Важность": 0.022865026744528845
       }
-    ]
+    ],
+    "leakage_audit": {
+      "rf_infold_roc_auc": 0.9457,
+      "rf_infold_f1": 0.7923,
+      "rf_no_mortality_roc_auc": 0.9406,
+      "rf_no_mortality_f1": 0.7797,
+      "reg_no_mortality_rf_r2": 0.7493,
+      "reg_no_mortality_rf_mae": 2.68,
+      "reg_no_mortality_ridge_r2": 0.7289,
+      "reg_no_mortality_ridge_mae": 2.89
+    }
   }
 }

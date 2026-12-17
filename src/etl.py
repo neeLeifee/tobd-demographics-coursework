@@ -623,7 +623,8 @@ def load_to_storage(
         panel_clean.to_sql("mart_country_year", conn, if_exists="replace", index=False)
         full_panel = panel_clean
     else:
-        # Инкрементальный UPSERT для режима update: обновляем только затронутые годы без потери истории
+        # Инкрементальное обновление (DELETE + INSERT по затронутым годам в рамках одной транзакции SQLite)
+        # без потери исторических данных предшествующих лет; справочники и тексты сохраняются
         years_upd = tuple(sorted(int(y) for y in panel_clean["year"].unique().tolist()))
         placeholders = ",".join("?" for _ in years_upd)
         conn.execute(f"DELETE FROM fact_wdi_observations WHERE year IN ({placeholders})", years_upd)

@@ -13,6 +13,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import plotly.io as pio
+from plotly.subplots import make_subplots
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 PROC_DIR = PROJECT_DIR / "data" / "processed"
@@ -48,9 +49,10 @@ def main() -> None:
         },
         color_discrete_map=CLUSTER_COLORS,
         projection="natural earth",
+        labels={"cluster_name": "Кластер"},
         title="Разрез 1. Географическая карта 3 устойчивых социально-демографических кластеров мира (2020–2024)",
     )
-    fig1.update_layout(height=540, margin=dict(l=10, r=10, t=55, b=10), legend=dict(orientation="h", y=-0.06))
+    fig1.update_layout(height=510, margin=dict(l=10, r=10, t=50, b=10), legend=dict(orientation="h", y=-0.06))
 
     # --- Разрез 2: Демографический переход (ВВП ППС vs СКР, размер = население) ---
     fig2 = px.scatter(
@@ -70,13 +72,13 @@ def main() -> None:
     fig2.add_hline(y=2.1, line_dash="dash", line_color="#475569", annotation_text="Уровень воспроизводства населения (2.1)")
     fig2.update_layout(height=520, legend=dict(orientation="h", y=-0.16))
 
-    # --- Разрез 3: Группы риска (Доля 65+ vs Младенческая смертность ВОЗ) ---
+    # --- Разрез 3: Группы риска (Доля 65+ vs Младенческая смертность ВОЗ) + распределение по кластерам ---
     clusters["risk_group"] = np.select(
         [clusters["risk_aging_depop"] == 1, clusters["risk_high_pressure"] == 1],
         ["Риск А: старение и депопуляция", "Риск Б: выс. дет. смертность и давление"],
-        default="Умеренный / переходный профиль",
+        default="Без критического риска",
     )
-    fig3 = px.scatter(
+    fig3a = px.scatter(
         clusters,
         x="pop_65plus",
         y="who_infant_mortality",
@@ -87,16 +89,76 @@ def main() -> None:
         color_discrete_map={
             "Риск А: старение и депопуляция": "#1B365D",
             "Риск Б: выс. дет. смертность и давление": "#D95F43",
-            "Умеренный / переходный профиль": "#94A3B8",
+            "Без критического риска": "#94A3B8",
         },
-        title="Разрез 3. Матрица демографических рисков: старение (65+) vs младенческая смертность (ВОЗ)",
+        title="Разрез 3А. Матрица рисков: старение (65+) vs младенческая смертность (ВОЗ)",
         labels={"pop_65plus": "Доля населения 65+, %", "who_infant_mortality": "Младенческая смертность ВОЗ (на 1000)"},
     )
-    fig3.add_vline(x=14, line_dash="dash", line_color="#1B365D", annotation_text="Порог старения (14%)")
-    fig3.add_hline(y=30, line_dash="dash", line_color="#D95F43", annotation_text="Порог выс. дет. смертности (30)")
-    fig3.update_layout(height=520, legend=dict(orientation="h", y=-0.16))
+    fig3a.add_vline(x=14, line_dash="dash", line_color="#1B365D", annotation_text="Порог старения (14%)")
+    fig3a.add_hline(y=30, line_dash="dash", line_color="#D95F43", annotation_text="Порог дет. смертн. (30)")
+    fig3a.update_layout(height=470, legend=dict(orientation="h", y=-0.2))
 
-    # --- Разрез 4: Проверка гипотезы «1/2/3 мир» (Кластеры × Доход ВБ + PCA) ---
+    ct_rk = pd.crosstab(clusters["cluster_name"], clusters["risk_group"]).reset_index()
+    short_cl = {
+        "К1: Постиндустриальные развитые (старение и низкий СКР)": "К1: Развитые (n=78)",
+        "К2: Переходные экономики (средний этап демографического перехода)": "К2: Переходные (n=77)",
+        "К3: Молодые развивающиеся (высокая рождаемость и нагрузка)": "К3: Молодые (n=52)",
+    }
+    ct_rk["cluster_short"] = ct_rk["cluster_name"].map(short_cl).fillna(ct_rk["cluster_name"])
+    fig3b = go.Figure()
+    for col_nm, clr in [
+        ("Риск А: старение и депопуляция", "#1B365D"),
+        ("Риск Б: выс. дет. смертность и давление", "#D95F43"),
+        ("Без критического риска", "#CBD5E1"),
+    ]:
+        if col_nm in ct_rk.columns:
+            fig3b.add_bar(
+                name=col_nm, x=ct_rk["cluster_short"], y=ct_rk[col_nm],
+                marker_color=clr, text=ct_rk[col_nm], textposition="inside",
+            )
+    fig3b.update_layout(
+        barmode="stack", height=470, yaxis_title="Число стран",
+        title="Разрез 3Б. Соотношение групп риска и кластеров (Риск А ∩ Риск Б = 0)",
+        legend=dict(orientation="h", y=-0.2),
+    )
+
+    # --- Разрез 4: Обоснование выбора k=3 (Силуэт + Локоть + Устойчивость) + Проверка гипотезы ---
+    k_stab_df = pd.DataFrame(summary["clustering"]["k_stability_2_7"])
+    fig4k = make_subplots(specs=[[{"secondary_y": True}]])
+    fig4k.add_trace(
+        go.Scatter(
+            x=k_stab_df["k"], y=k_stab_df["Silhouette"], mode="lines+markers+text",
+            name="Silhouette (↑)", line=dict(color="#1B365D", width=3),
+            text=[f"{v:.3f}" for v in k_stab_df["Silhouette"]], textposition="top center",
+        ),
+        secondary_y=False,
+    )
+    fig4k.add_trace(
+        go.Scatter(
+            x=k_stab_df["k"], y=k_stab_df["ARI_m2y"], mode="lines+markers+text",
+            name="Устойчивость ARI −2г (↑)", line=dict(color="#2A9D8F", width=3),
+            text=[f"{v:.3f}" for v in k_stab_df["ARI_m2y"]], textposition="bottom center",
+        ),
+        secondary_y=False,
+    )
+    fig4k.add_trace(
+        go.Scatter(
+            x=k_stab_df["k"], y=k_stab_df["Inertia"], mode="lines+markers",
+            name="Inertia / Метод локтя (↓)", line=dict(color="#D95F43", width=2, dash="dot"),
+        ),
+        secondary_y=True,
+    )
+    fig4k.add_vline(x=3, line_dash="dash", line_color="#1B365D", annotation_text="Оптимум k=3 в [3; 7]")
+    fig4k.add_vrect(x0=2.7, x1=7.3, fillcolor="#2A9D8F", opacity=0.06, line_width=0)
+    fig4k.update_layout(
+        height=390,
+        title="Обоснование выбора k = 3 (почему не 4–5): Силуэт, Устойчивость ARI (−2 года) и Метод локтя в диапазоне [3; 7]",
+        xaxis=dict(title="Число кластеров k", dtick=1),
+        legend=dict(orientation="h", y=-0.22),
+    )
+    fig4k.update_yaxes(title_text="Silhouette / ARI (−2 года)", range=[0.15, 1.08], secondary_y=False)
+    fig4k.update_yaxes(title_text="Inertia (WCSS)", secondary_y=True)
+
     inc_order = ["High income", "Upper middle income", "Lower middle income", "Low income"]
     ct = pd.crosstab(clusters["cluster_name"], clusters["income_level"]).reindex(columns=inc_order, fill_value=0)
     fig4a = px.imshow(
@@ -115,7 +177,7 @@ def main() -> None:
         labels={"pca_1": f"PC1 ({v[0]:.1f}%)", "pca_2": f"PC2 ({v[1]:.1f}%)"},
     )
     fig4b.update_traces(textposition="top center", textfont_size=8)
-    fig4b.update_layout(height=460, legend=dict(orientation="h", y=-0.16))
+    fig4b.update_layout(height=420, legend=dict(orientation="h", y=-0.2))
 
     # --- Разрез 5: Многолетняя динамика 2000–2024 ---
     tr_fer = panel.dropna(subset=["cluster_name"]).groupby(["year", "cluster_name"], as_index=False)["fertility_total"].median()
@@ -160,6 +222,19 @@ def main() -> None:
     def to_div(fig, include_js=False):
         return pio.to_html(fig, full_html=False, include_plotlyjs=True if include_js else False)
 
+    # Встраиваем world_110m.json прямо в HTML для 100% автономной работы карты без Интернета
+    topo_path = PROJECT_DIR / "dashboard" / "world_110m.json"
+    topo_script = ""
+    if topo_path.exists():
+        topo_json = topo_path.read_text(encoding="utf-8")
+        topo_script = (
+            "<script>"
+            "window.PlotlyGeoAssets = window.PlotlyGeoAssets || {topojson: {}};"
+            "window.PlotlyGeoAssets.topojson = window.PlotlyGeoAssets.topojson || {};"
+            f'window.PlotlyGeoAssets.topojson["world_110m"] = {topo_json};'
+            "</script>"
+        )
+
     s = summary
     html = f"""<!DOCTYPE html>
 <html lang="ru">
@@ -187,6 +262,7 @@ def main() -> None:
     .two-col {{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }}
     @media (max-width: 960px) {{ .kpi-grid {{ grid-template-columns: repeat(2, 1fr); }} .two-col {{ grid-template-columns: 1fr; }} }}
   </style>
+  {topo_script}
 </head>
 <body>
   <header>
@@ -195,11 +271,11 @@ def main() -> None:
   </header>
   <div class="container">
     <div class="kpi-grid">
-      <div class="kpi"><div class="label">Стран в кластеризации</div><div class="val">{s['sample']['clustered_countries_2020_2024']}</div><div class="sub">Критерий ≥ 150 выполнен</div></div>
-      <div class="kpi"><div class="label">Выявлено кластеров</div><div class="val">{s['clustering']['k_opt']}</div><div class="sub">Устойчивость −2г: ARI = {s['clustering']['stability_minus_2y']['ari']:.3f}</div></div>
+      <div class="kpi"><div class="label">Стран и территорий</div><div class="val">{s['sample']['clustered_countries_2020_2024']}</div><div class="sub">Критерий ≥ 150 выполнен</div></div>
+      <div class="kpi"><div class="label">Выявлено кластеров (k ∈ [3; 7])</div><div class="val">{s['clustering']['k_opt']}</div><div class="sub">Макс. Силуэт 0.357 и ARI −2г = {s['clustering']['stability_minus_2y']['ari']:.3f}</div></div>
       <div class="kpi"><div class="label">Значимых признаков</div><div class="val">{s['clustering']['kruskal_significant_count']} / 12</div><div class="sub">Крускал–Уоллис p &lt; 0.001</div></div>
-      <div class="kpi"><div class="label">Риск А (старение/депоп.)</div><div class="val">{s['risks']['risk_a_count']} стран</div><div class="sub">{s['risks']['risk_a_pct']}% выборки</div></div>
-      <div class="kpi"><div class="label">Риск Б (дет. смертн.)</div><div class="val">{s['risks']['risk_b_count']} стран</div><div class="sub">{s['risks']['risk_b_pct']}% выборки</div></div>
+      <div class="kpi"><div class="label">Риск А (старение/депоп.)</div><div class="val">{s['risks']['risk_a_count']} страны</div><div class="sub">{s['risks']['risk_a_pct']}% · К1: 61, К2: 2 (∩ Риск Б = 0)</div></div>
+      <div class="kpi"><div class="label">Риск Б (дет. смертн.)</div><div class="val">{s['risks']['risk_b_count']} страна</div><div class="sub">{s['risks']['risk_b_pct']}% · 100% в К3 (∩ Риск А = 0)</div></div>
     </div>
 
     <div class="tabs">
@@ -213,7 +289,7 @@ def main() -> None:
 
     <div id="t1" class="panel active">
       {to_div(fig1, include_js=True)}
-      <div class="note"><b>Обоснование выбора (Choropleth):</b> высокая пространственная информационная ёмкость — мгновенно показывает макрорегиональную локализацию кластеров (стареющий постиндустриальный пояс Европы/Вост. Азии и пояс демографического давления в Тропической Африке).</div>
+      <div class="note"><b>Обоснование выбора (Choropleth):</b> высокая пространственная информационная ёмкость — наглядно отображает макрорегиональную локализацию кластеров (стареющий постиндустриальный пояс Европы и Восточной Азии и пояс демографического давления в Тропической Африке).</div>
     </div>
 
     <div id="t2" class="panel">
@@ -222,16 +298,20 @@ def main() -> None:
     </div>
 
     <div id="t3" class="panel">
-      {to_div(fig3)}
-      <div class="note"><b>Обоснование выбора (Матрица рисков с пороговыми линиями):</b> разделяет диаметрально противоположные угрозы — <b>Риск А</b> ({s['risks']['risk_a_count']} стран: старение ≥14% и низкий СКР) и <b>Риск Б</b> ({s['risks']['risk_b_count']} стран: младенческая смертность ≥30 и доля детей ≥35%), формируя основу для адресной социальной политики.</div>
+      <div class="two-col">
+        <div>{to_div(fig3a)}</div>
+        <div>{to_div(fig3b)}</div>
+      </div>
+      <div class="note"><b>Уточнение по группам риска (63 + 41 = 104 уникальные страны, пересечение = 0):</b> Риск А и Риск Б не пересекаются (взаимоисключающие критерии) и являются почти чистыми подмножествами полярных кластеров — <b>61 из 63 стран Риска А (96.8%)</b> входят в К1 (ещё 2 пограничные — в К2, 0 в К3), а <b>все 41 страна Риска Б (100%)</b> входят в К3 (0 в К1 и К2). Оставшиеся 103 страны не попадают в критические зоны риска.</div>
     </div>
 
     <div id="t4" class="panel">
-      <div class="two-col">
+      <div>{to_div(fig4k)}</div>
+      <div class="two-col" style="margin-top: 12px;">
         <div>{to_div(fig4a)}</div>
         <div>{to_div(fig4b)}</div>
       </div>
-      <div class="note"><b>Вердикт по аналитической гипотезе:</b> гипотеза «1/2/3 мира» подтверждается <b>частично</b>. Кластеры статистически связаны с доходом ВБ (χ² = {s['clustering']['income_chi2']}, NMI = {s['clustering']['income_nmi']:.2f}), однако высокий доход не означает «благоприятного воспроизводства»: наиболее развитый кластер К1 находится в зоне старения и депопуляции, а страны со средним доходом (К2) уже сблизились с ним по низкой рождаемости.</div>
+      <div class="note"><b>Почему выбрано k = 3, а не 4–5:</b> в допустимом диапазоне [3; 7] значение k = 3 одновременно даёт максимум Силуэта (<b>0.357</b> против 0.293 при k=4 и 0.260 при k=5), максимум Calinski–Harabasz (211.8), минимум Davies–Bouldin (1.010), главный излом Inertia (метод локтя) и максимальную временную устойчивость при сдвиге на −2 года (<b>ARI = 0.955</b> против провала до <b>0.463</b> при k=4 и 0.868 при k=5). <b>Вывод по аналитической гипотезе:</b> подтверждается <b>частично</b> (χ² = {s['clustering']['income_chi2']}, V Крамера = 0,681, NMI = {s['clustering']['income_nmi']:.2f}) — высокий доход в К1 сопровождается старением и естественной убылью (−0.29).</div>
     </div>
 
     <div id="t5" class="panel">

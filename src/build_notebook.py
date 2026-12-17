@@ -57,10 +57,10 @@ cells = [
 5. Подготовить интерактивный аналитический дашборд в ≥ 5 разрезах, пригодный для принятия решений без обращения к сырым данным.
 
 **Критерии достижения:**
-- В кластерный анализ включено **не менее 150 стран**;
-- Выделено **от 3 до 7 устойчивых групп** стран;
-- Для каждой группы выявлено **не менее 3 статистически значимых отличительных признаков** ($p < 0.001$);
-- Кластеризация **воспроизводима при сдвиге временного окна на ±2 года** (высокий Adjusted Rand Index);
+- В кластерный анализ включено **не менее 150 стран и территорий**;
+- Выделено **от 3 до 7 устойчивых групп** стран и территорий;
+- Для каждой группы выявлено **не менее 3 статистически значимых отличительных признаков** ($p < 0.001$, включая независимые внешние показатели, не участвовавшие в кластеризации);
+- Кластеризация **воспроизводима при сдвиге пятилетнего временного окна на 2 года** (как назад относительно актуального окна 2020–2024 гг., так и симметрично на ±2 года относительно базового окна 2018–2022 гг., высокий Adjusted Rand Index);
 - Выводы интерпретируемы и визуализированы в связном дашборде.
 
 ### 1.2. Научная постановка задачи
@@ -89,6 +89,7 @@ from sklearn.cluster import AgglomerativeClustering, Birch, DBSCAN, KMeans
 from sklearn.decomposition import NMF, PCA
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier, RandomForestRegressor
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.impute import KNNImputer, SimpleImputer
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import (
     adjusted_rand_score,
@@ -454,8 +455,8 @@ plt.show()
 
     md("""
 **Вывод по Этапу 3:**
-- **Parquet** выигрывает и по компактности, и по скорости аналитического чтения по сравнению с CSV/JSON, а **SQLite** со схемой «звезда» обеспечивает структурированное хранение сырых таблиц и быстрое инкрементальное обновление (`UPSERT`).
-- Векторизация корпуса текстов (TF-IDF + NMF) выявила 5 интерпретируемых тематических кластеров (старение/депопуляция, рождаемость, смертность/здоровье, миграция/урбанизация, социально-экономическая политика) и показала преобладание тревожной/проблемной риторики в странах с высоким доходом из-за старения населения.
+- **Parquet** выигрывает и по компактности, и по скорости аналитического чтения по сравнению с CSV/JSON, а **SQLite** со схемой «звезда» обеспечивает структурированное хранение сырых таблиц и инкрементальное обновление по годам (транзакционная перезапись партиций `DELETE + INSERT`).
+- Векторизация корпуса текстов (TF-IDF + NMF) выявила 5 интерпретируемых тематических кластеров (старение/депопуляция, продолжительность жизни, рождаемость, младенческая смертность, урбанизация/миграция) и показала преобладание проблемной/тревожной лексики в странах с высоким доходом из-за старения населения.
 """),
 
     md("""
@@ -760,43 +761,89 @@ cluster_profiles = snap_main.groupby("cluster_name")[profile_cols].median().roun
 cluster_profiles.insert(0, "Стран (n)", snap_main.groupby("cluster_name")["country_code"].count())
 display(cluster_profiles)
 
-# Тест Крускала–Уоллиса: значимость отличий между кластерами
+# Тест Крускала–Уоллиса: описательная проверка по 12 признакам профиля + независимая проверка по внешним признакам
 kw_rows = []
 for col in profile_cols:
     groups = [snap_main.loc[snap_main["cluster_id"] == c, col].dropna().values for c in range(K_OPT)]
     h_stat, p_val = stats.kruskal(*groups)
     kw_rows.append({"Признак": col, "H-статистика": round(h_stat, 2), "p-value": f"{p_val:.2e}", "Значим (p<0.001)": "Да" if p_val < 0.001 else "Нет"})
 kw_df = pd.DataFrame(kw_rows)
-print(f"Статистически значимых отличительных признаков (p < 0.001): {(kw_df['Значим (p<0.001)'] == 'Да').sum()} из {len(kw_df)} (требование >= 3)")
+print(f"Описательная проверка по признакам профиля (p < 0.001): {(kw_df['Значим (p<0.001)'] == 'Да').sum()} из {len(kw_df)}")
 display(kw_df)
 
-# Сверка с классификацией групп дохода ВБ (прямая проверка гипотезы «1/2/3 мир»)
+# Независимая проверка критерием Крускала–Уоллиса по ВНЕШНИМ признакам (не входившим в K-Means — без post-selection смещения!)
+ext_kw_cols = ["who_doctors_10k", "health_exp_pc", "secondary_enroll", "abs_latitude", "who_ncd_mortality", "unhealthy_life_years", "text_doc_count", "unemployment"]
+ext_kw_rows = []
+for col in ext_kw_cols:
+    if col in snap_main.columns:
+        groups = [snap_main.loc[snap_main["cluster_id"] == c, col].dropna().values for c in range(K_OPT)]
+        h_stat, p_val = stats.kruskal(*groups)
+        ext_kw_rows.append({"Внешний признак": col, "H-статистика": round(h_stat, 2), "p-value": f"{p_val:.2e}", "Значим (p<0.001)": "Да" if p_val < 0.001 else "Нет"})
+ext_kw_df = pd.DataFrame(ext_kw_rows)
+print(f"Независимая проверка по внешним признакам (p < 0.001): {(ext_kw_df['Значим (p<0.001)'] == 'Да').sum()} из {len(ext_kw_df)} (требование >= 3)")
+display(ext_kw_df)
+
+# Дополнительная проверка k = 2 (максимум Silhouette) и чувствительности к импутации без income_level
+km2_lbl = KMeans(n_clusters=2, n_init=50, random_state=42).fit_predict(X_scaled)
+snap_main["k2_lbl"] = km2_lbl
+k2_prof = snap_main.groupby("k2_lbl")[["gdp_per_capita_ppp", "life_expectancy", "fertility_total", "pop_65plus", "who_infant_mortality", "natural_increase"]].median().round(2)
+k2_prof.insert(0, "Объектов (n)", snap_main.groupby("k2_lbl")["country_code"].count())
+print("\\nДополнительная проверка кластеризации при k = 2:")
+display(k2_prof)
+display(pd.crosstab(snap_main["k2_lbl"], snap_main["cluster_name"]))
+
+# Тест чувствительности импутации пропусков БЕЗ использования income_level (глобальная медиана и KNNImputer)
+sub_raw_20 = panel_df[(panel_df["year"] >= 2020) & (panel_df["year"] <= 2024)]
+agg_raw_20 = sub_raw_20.groupby("country_code", as_index=False)[CLUST_FEATURES].median()
+kept_raw = agg_raw_20[agg_raw_20[CLUST_FEATURES].isna().sum(axis=1) <= 2].copy()
+X_glob = StandardScaler().fit_transform(kept_raw[CLUST_FEATURES].fillna(kept_raw[CLUST_FEATURES].median()))
+lbl_glob = KMeans(n_clusters=K_OPT, n_init=50, random_state=42).fit_predict(X_glob)
+X_knn = KNNImputer(n_neighbors=5).fit_transform(StandardScaler().fit_transform(kept_raw[CLUST_FEATURES]))
+lbl_knn = KMeans(n_clusters=K_OPT, n_init=50, random_state=42).fit_predict(X_knn)
+m_sens = snap_main[["country_code", "cluster_id"]].merge(
+    pd.DataFrame({"country_code": kept_raw["country_code"], "glob": lbl_glob, "knn": lbl_knn}), on="country_code"
+)
+ari_sens_glob = adjusted_rand_score(m_sens["cluster_id"], m_sens["glob"])
+ari_sens_knn = adjusted_rand_score(m_sens["cluster_id"], m_sens["knn"])
+print(f"Чувствительность к импутации без income_level: ARI(global_median)={ari_sens_glob:.4f}, ARI(KNN-5)={ari_sens_knn:.4f}")
+
+# Сверка с классификацией групп дохода ВБ (критерий независимости χ² Пирсона + коэффициент V Крамера)
 inc_order = ["High income", "Upper middle income", "Lower middle income", "Low income"]
 ct_inc = pd.crosstab(snap_main["cluster_name"], snap_main["income_level"]).reindex(columns=inc_order, fill_value=0)
-chi2, p_chi2, dof, _ = stats.chi2_contingency(ct_inc)
+chi2, p_chi2, dof, exp_freq = stats.chi2_contingency(ct_inc)
+cramer_v = float(np.sqrt(chi2 / (ct_inc.values.sum() * (min(ct_inc.shape) - 1))))
 valid_inc = snap_main[snap_main["income_level"].isin(inc_order)]
 ari_income = adjusted_rand_score(valid_inc["income_level"], valid_inc["cluster_id"])
 nmi_income = normalized_mutual_info_score(valid_inc["income_level"], valid_inc["cluster_id"])
-print(f"Сверка кластеров с группами дохода ВБ: Chi2={chi2:.1f} (p={p_chi2:.2e}), ARI={ari_income:.3f}, NMI={nmi_income:.3f}")
+print(f"Критерий независимости χ² Пирсона: χ²={chi2:.2f} (df={dof}, p={p_chi2:.2e}, min_E={exp_freq.min():.2f}), V Крамера={cramer_v:.3f}, ARI={ari_income:.3f}, NMI={nmi_income:.3f}")
 display(ct_inc)
 
-# Проверка критерия устойчивости при сдвиге периода на ±2 года (2020–2024 vs 2018–2022 и 2016–2020)
-def cluster_period_ari(y1: int, y2: int) -> tuple[float, float, int]:
+# Проверка устойчивости при сдвиге окна на 2 года (назад от 2020–2024 и симметрично ±2 года от 2018–2022)
+def cluster_period_labels(y1: int, y2: int) -> pd.DataFrame:
     snap_alt = build_period_snapshot(panel_df, y1, y2)
     X_alt = StandardScaler().fit_transform(snap_alt[CLUST_FEATURES])
-    lbl_alt = KMeans(n_clusters=K_OPT, n_init=50, random_state=42).fit_predict(X_alt)
-    snap_alt["alt_lbl"] = lbl_alt
-    both = snap_main[["country_code", "cluster_id"]].merge(snap_alt[["country_code", "alt_lbl"]], on="country_code", how="inner")
+    snap_alt["lbl"] = KMeans(n_clusters=K_OPT, n_init=50, random_state=42).fit_predict(X_alt)
+    return snap_alt[["country_code", "lbl"]]
+
+def compare_windows(df_a: pd.DataFrame, col_a: str, df_b: pd.DataFrame, col_b: str) -> tuple[float, float, int]:
+    both = (
+        df_a[["country_code", col_a]].rename(columns={col_a: "_a"})
+        .merge(df_b[["country_code", col_b]].rename(columns={col_b: "_b"}), on="country_code", how="inner")
+    )
     return (
-        adjusted_rand_score(both["cluster_id"], both["alt_lbl"]),
-        normalized_mutual_info_score(both["cluster_id"], both["alt_lbl"]),
+        adjusted_rand_score(both["_a"], both["_b"]),
+        normalized_mutual_info_score(both["_a"], both["_b"]),
         len(both),
     )
 
-ari_m2, nmi_m2, n_m2 = cluster_period_ari(2018, 2022)
-ari_m4, nmi_m4, n_m4 = cluster_period_ari(2016, 2020)
-print(f"Устойчивость при сдвиге на −2 года (2018–2022, n={n_m2}): ARI = {ari_m2:.3f}, NMI = {nmi_m2:.3f}")
-print(f"Устойчивость при сдвиге на −4 года (2016–2020, n={n_m4}): ARI = {ari_m4:.3f}, NMI = {nmi_m4:.3f}")
+lbl_18_22 = cluster_period_labels(2018, 2022)
+lbl_16_20 = cluster_period_labels(2016, 2020)
+ari_m2, nmi_m2, n_m2 = compare_windows(snap_main, "cluster_id", lbl_18_22, "lbl")
+ari_m4, nmi_m4, n_m4 = compare_windows(snap_main, "cluster_id", lbl_16_20, "lbl")
+ari_c_m2, nmi_c_m2, n_c_m2 = compare_windows(lbl_18_22, "lbl", lbl_16_20, "lbl")
+print(f"Устойчивость отн. 2020–2024: сдвиг −2 года (2018–2022, n={n_m2}): ARI = {ari_m2:.4f}, NMI = {nmi_m2:.4f}")
+print(f"Устойчивость отн. 2020–2024: сдвиг −4 года (2016–2020, n={n_m4}): ARI = {ari_m4:.4f}, NMI = {nmi_m4:.4f}")
+print(f"Симметричный сдвиг ±2 года от базового окна 2018–2022: −2 г. (2016–2020) ARI = {ari_c_m2:.4f} (NMI = {nmi_c_m2:.4f}); +2 г. (2020–2024) ARI = {ari_m2:.4f} (NMI = {nmi_m2:.4f})")
 
 # График 7: Нормализованные Z-профили кластеров и матрица сопряжённости с группами дохода
 fig, axes = plt.subplots(1, 2, figsize=(14.5, 5.2))
@@ -941,6 +988,21 @@ for name, rm in reg_models.items():
 reg_cmp_df = pd.DataFrame(reg_rows)
 display(reg_cmp_df)
 
+# Контрольная проверка без утечки (импутация внутри Pipeline и исключение показателей смертности)
+X_ml_raw = snap_main[ML_FEATURES].copy()
+ML_NO_MORT = [c for c in ML_FEATURES if c not in ("who_infant_mortality", "who_ncd_mortality")]
+rf_infold = Pipeline([("imp", SimpleImputer(strategy="median")), ("m", RandomForestClassifier(n_estimators=200, max_depth=6, random_state=42))])
+rf_infold_res = cross_validate(rf_infold, X_ml_raw, y_risk, cv=cv, scoring=["roc_auc", "f1", "accuracy"])
+rf_nomort_clf = cross_validate(rf_infold, snap_main[ML_NO_MORT], y_risk, cv=cv, scoring=["roc_auc", "f1", "accuracy"])
+
+reg_nomort_rf = Pipeline([("imp", SimpleImputer(strategy="median")), ("m", RandomForestRegressor(n_estimators=200, max_depth=7, random_state=42))])
+reg_nomort_ridge = Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler()), ("m", Ridge(alpha=1.0))])
+res_reg_nm_rf = cross_validate(reg_nomort_rf, snap_main[ML_NO_MORT], y_le, cv=5, scoring=["r2", "neg_mean_absolute_error"])
+res_reg_nm_rd = cross_validate(reg_nomort_ridge, snap_main[ML_NO_MORT], y_le, cv=5, scoring=["r2", "neg_mean_absolute_error"])
+print(f"Контроль утечки (in-fold SimpleImputer, RF Риск А): ROC-AUC={rf_infold_res['test_roc_auc'].mean():.4f}, F1={rf_infold_res['test_f1'].mean():.4f}")
+print(f"Контроль без смертности (8 призм., RF Риск А):       ROC-AUC={rf_nomort_clf['test_roc_auc'].mean():.4f}, F1={rf_nomort_clf['test_f1'].mean():.4f}")
+print(f"Контроль без смертности (8 призм., ОПЖ RF/Ridge):    RF R2={res_reg_nm_rf['test_r2'].mean():.4f} (MAE={-res_reg_nm_rf['test_neg_mean_absolute_error'].mean():.2f}), Ridge R2={res_reg_nm_rd['test_r2'].mean():.4f} (MAE={-res_reg_nm_rd['test_neg_mean_absolute_error'].mean():.2f})")
+
 # График 8: Сравнение моделей классификации и важность социально-экономических факторов
 fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.0))
 
@@ -1012,12 +1074,20 @@ summary = {
         "algorithm_comparison": clust_cmp_df.to_dict(orient="records"),
         "profiles_median": cluster_profiles.reset_index().to_dict(orient="records"),
         "kruskal_significant_count": int((kw_df["Значим (p<0.001)"] == "Да").sum()),
+        "kruskal_external": ext_kw_df.to_dict(orient="records"),
+        "kruskal_external_sig_count": int((ext_kw_df["Значим (p<0.001)"] == "Да").sum()),
+        "imputation_sensitivity": {"ari_global_median": round(float(ari_sens_glob), 4), "ari_knn5": round(float(ari_sens_knn), 4)},
+        "k2_profiles": k2_prof.reset_index().to_dict(orient="records"),
         "income_crosstab": ct_inc.to_dict(),
         "income_chi2": round(float(chi2), 2),
+        "income_chi2_dof": int(dof),
+        "income_chi2_min_expected": round(float(exp_freq.min()), 2),
+        "income_cramer_v": round(float(cramer_v), 4),
         "income_ari": round(float(ari_income), 4),
         "income_nmi": round(float(nmi_income), 4),
         "stability_minus_2y": {"ari": round(float(ari_m2), 4), "nmi": round(float(nmi_m2), 4), "n_countries": int(n_m2)},
         "stability_minus_4y": {"ari": round(float(ari_m4), 4), "nmi": round(float(nmi_m4), 4), "n_countries": int(n_m4)},
+        "stability_center_minus_2y": {"ari": round(float(ari_c_m2), 4), "nmi": round(float(nmi_c_m2), 4), "n_countries": int(n_c_m2)},
     },
     "risks": {
         "risk_a_count": int(snap_main["risk_aging_depop"].sum()),
@@ -1031,6 +1101,16 @@ summary = {
         "classification_comparison": clf_cmp_df.to_dict(orient="records"),
         "regression_comparison": reg_cmp_df.to_dict(orient="records"),
         "top_features": imp_df.sort_values("Важность", ascending=False).to_dict(orient="records"),
+        "leakage_audit": {
+            "rf_infold_roc_auc": round(float(rf_infold_res["test_roc_auc"].mean()), 4),
+            "rf_infold_f1": round(float(rf_infold_res["test_f1"].mean()), 4),
+            "rf_no_mortality_roc_auc": round(float(rf_nomort_clf["test_roc_auc"].mean()), 4),
+            "rf_no_mortality_f1": round(float(rf_nomort_clf["test_f1"].mean()), 4),
+            "reg_no_mortality_rf_r2": round(float(res_reg_nm_rf["test_r2"].mean()), 4),
+            "reg_no_mortality_rf_mae": round(float(-res_reg_nm_rf["test_neg_mean_absolute_error"].mean()), 2),
+            "reg_no_mortality_ridge_r2": round(float(res_reg_nm_rd["test_r2"].mean()), 4),
+            "reg_no_mortality_ridge_mae": round(float(-res_reg_nm_rd["test_neg_mean_absolute_error"].mean()), 2),
+        },
     },
 }
 
